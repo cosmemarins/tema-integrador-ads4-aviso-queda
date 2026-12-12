@@ -53,6 +53,7 @@ Mapa das entregas da rubrica: [`docs/README.md`](docs/README.md).
    | Situação | Toque curto | Segurar 2 s |
    |---|---|---|
    | Normal | nada | alerta de pânico |
+   | Normal com LED verde aceso (depois do "Ajuda a caminho") | apaga o verde | alerta de pânico |
    | Possível queda (10 s) | "estou bem": cancela | "estou bem": cancela |
    | Alerta de queda | "estou bem": encerra | vira alerta de pânico |
    | Alerta de pânico | "estou bem": encerra | nada |

@@ -8,6 +8,7 @@
   Funcionamento (botão = "pânico / estou bem"):
   | Situação                  | Toque curto                     | Segurar 2 s           |
   | Normal                    | nada                            | alerta de PÂNICO      |
+  | Normal com LED verde      | apaga o verde                   | alerta de PÂNICO      |
   | Possível queda (10 s)     | "estou bem": cancela            | "estou bem": cancela  |
   | Alerta de queda           | "estou bem": encerra o alerta   | vira alerta de PÂNICO |
   | Alerta de pânico          | "estou bem": encerra o alerta   | nada (já é pânico)    |
@@ -311,6 +312,14 @@ void encerrarAlertaLocal(const char* origem) {
   registrarEvento("encerrado_no_dispositivo");  // o app sabe que o alerta acabou
 }
 
+// Depois do "Ajuda a caminho" o LED verde fica aceso 1 min; um toque apaga antes.
+// (o alerta já foi reconhecido pelo cuidador, então não precisa avisar o app)
+void apagarVerde() {
+  if (millis() >= verdeAte) return;
+  verdeAte = 0;
+  Serial.println("[led] verde apagado pela usuaria");
+}
+
 void cancelarContagem() {
   if (estado != CONTAGEM) return;
   Serial.println("[queda] cancelado: a usuária indicou que está bem.");
@@ -402,7 +411,10 @@ void lerBotao() {
   }
   if (evToqueCurto) {
     evToqueCurto = false;
-    if (!ignorarEsteToque && estado == ALERTA_ENVIADO) encerrarAlertaLocal("no botao");
+    if (!ignorarEsteToque) {
+      if (estado == ALERTA_ENVIADO) encerrarAlertaLocal("no botao");
+      else apagarVerde();
+    }
   }
 }
 
@@ -414,6 +426,7 @@ void lerSerial() {
     else if (c == 'c') {
       if (estado == CONTAGEM) cancelarContagem();
       else if (estado == ALERTA_ENVIADO) encerrarAlertaLocal("pelo Monitor Serial");
+      else if (millis() < verdeAte) apagarVerde();
       else Serial.println("[teste] nada para cancelar: não há contagem nem alerta");
     }
   }
