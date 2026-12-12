@@ -1,0 +1,5 @@
+# Bibliotecas usadas pelo Wokwi (na IDE do Arduino, instale pelo Gerenciador de Bibliotecas)
+Adafruit MPU6050
+Adafruit Unified Sensor
+Adafruit BusIO
+ArduinoJson

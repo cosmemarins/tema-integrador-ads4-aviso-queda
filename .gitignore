@@ -1,0 +1,13 @@
+# Segredos (senha do Wi-Fi, chaves do Supabase)
+secrets.h
+.env
+.env.*
+
+# Arquivos de compilação e do sistema
+build/
+.pio/
+.vscode/
+*.bin
+*.elf
+.DS_Store
+Thumbs.db
