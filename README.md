@@ -2,7 +2,7 @@
 
 Dispositivo com ESP32 que detecta queda (acelerômetro MPU6050) ou o acionamento de um botão de pânico e avisa o cuidador em tempo real por um aplicativo web, com aviso sonoro e histórico de ocorrências. O cuidador responde pelo app ("ajuda a caminho"), e o dispositivo desliga o alarme e acende um LED verde na casa.
 
-Tema Integrador de ADS IV (projeto extensionista de Inteligência Artificial e IoT), Trilha D. Alinhado às ODS 9 e 11. Este repositório reúne firmware, banco de dados e toda a documentação do projeto; o app web fica em repositório próprio (link abaixo).
+Tema Integrador de ADS IV (projeto extensionista de Inteligência Artificial e IoT), Trilha D. Alinhado às ODS 9 e 11. Este repositório reúne firmware, app web, banco de dados e toda a documentação do projeto.
 
 > Protótipo acadêmico. Não substitui dispositivo médico, teleassistência ou o SAMU (192).
 
@@ -12,7 +12,7 @@ Tema Integrador de ADS IV (projeto extensionista de Inteligência Artificial e I
 |---|---|
 | Simulação no Wokwi | https://wokwi.com/projects/483064906577759233 |
 | App publicado | _[preencher]_ |
-| Repositório do app (Lovable) | _[preencher]_ |
+| Código do app web | [`app/`](app/) (gerado no Lovable, mantido aqui) |
 | Post no LinkedIn | _[preencher]_ |
 
 ## Estrutura
@@ -20,6 +20,7 @@ Tema Integrador de ADS IV (projeto extensionista de Inteligência Artificial e I
 ```
 firmware/aviso-queda/       código do ESP32 (no Wokwi: sketch.ino), circuito e bibliotecas
 firmware/diagnostico-supabase/  teste da conexão com o Supabase, etapa por etapa
+app/                        app web do cuidador (React + TanStack Start), publicado na Vercel
 supabase/                   tabelas, permissões, tempo real e migrações
 docs/                       entregas: visão, diário de bordo, relatório, termo, fotos, apresentação
 ```
@@ -78,6 +79,10 @@ Se o MPU6050 não for encontrado, a mensagem aparece no Monitor Serial.
 Monte o circuito como na tabela acima, instale na IDE do Arduino o pacote de placas **esp32** (Espressif) e as bibliotecas do `libraries.txt`. Copie `secrets.example.h` para `secrets.h` dentro da pasta `firmware/aviso-queda/`, coloque o Wi-Fi de casa e mude `MODO_SIMULACAO` para `0`. Placa: **ESP32 Dev Module**.
 
 **Montagem para uso:** todo o circuito vai numa caixinha plástica (tipo Patola) com clipe de cinto, usada pela pessoa no dia a dia. Alimentação por power bank de ~5.000 mAh com modo de baixa corrente, ligado ao ESP32 pelo cabo USB. Botão e LEDs ficam na tampa, à vista. O MPU6050 fica bem preso ao fundo da caixa, para o acelerômetro acompanhar o movimento do corpo.
+
+## Passo 4: app web
+
+O app do cuidador está em [`app/`](app/): login, painel com alerta sonoro, gráfico da aceleração, comandos para o dispositivo e histórico. Instruções para rodar e publicar na Vercel em [`app/README.md`](app/README.md).
 
 ## Segurança e LGPD
 
