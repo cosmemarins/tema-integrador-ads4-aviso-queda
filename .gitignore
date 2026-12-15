@@ -11,3 +11,12 @@ build/
 *.elf
 .DS_Store
 Thumbs.db
+
+# Portfólio, Termo e fotos com dados pessoais da beneficiária: entregues só ao professor
+docs/relatorio/*.docx
+docs/relatorio/*.pdf
+docs/termo/*.pdf
+docs/termo/*.jpg
+docs/termo/*.png
+# Arquivos temporários do Word
+~$*
