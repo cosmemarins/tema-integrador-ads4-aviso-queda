@@ -84,6 +84,7 @@ unsigned long ultimaTentativaReenvio = 0;
 
 float picoAceleracao = 0;          // maior valor desde o último envio
 unsigned long inicioQuedaLivre = 0; // 0 = sem queda livre em andamento
+unsigned long fimQuedaLivre = 0;    // quando saiu da queda livre (0 = ainda nela)
 bool quedaLivreConfirmada = false;  // ficou abaixo do limiar por MIN_QUEDA_LIVRE_MS
 unsigned long inicioContagem = 0;
 unsigned long inicioAlarme = 0;
@@ -340,17 +341,20 @@ void lerAcelerometro() {
 
   if (estado != NORMAL) {
     inicioQuedaLivre = 0;  // já há um alerta em andamento
+    fimQuedaLivre = 0;
     quedaLivreConfirmada = false;
     return;
   }
   unsigned long agora = millis();
 
   if (total < LIMIAR_QUEDA_LIVRE_G) {
+    fimQuedaLivre = 0;  // ainda (ou de novo) em queda livre: a janela do impacto não corre
     if (inicioQuedaLivre == 0) {
       inicioQuedaLivre = agora;
     } else if (!quedaLivreConfirmada && agora - inicioQuedaLivre >= MIN_QUEDA_LIVRE_MS) {
       quedaLivreConfirmada = true;
-      Serial.printf("[queda] queda livre detectada (%.2f g)\n", total);
+      Serial.printf("[queda] queda livre detectada (%.2f g). Esperando impacto acima de %.1f g\n",
+                    total, LIMIAR_IMPACTO_G);
     }
   } else if (inicioQuedaLivre != 0) {
     if (!quedaLivreConfirmada) {
@@ -358,11 +362,21 @@ void lerAcelerometro() {
     } else if (total > LIMIAR_IMPACTO_G) {
       Serial.printf("[queda] impacto detectado (%.2f g)\n", total);
       inicioQuedaLivre = 0;
+      fimQuedaLivre = 0;
       quedaLivreConfirmada = false;
       iniciarContagem();
-    } else if (agora - inicioQuedaLivre > JANELA_IMPACTO_MS) {
-      inicioQuedaLivre = 0;  // não houve impacto a tempo: ignora
-      quedaLivreConfirmada = false;
+    } else {
+      // A janela do impacto conta a partir do FIM da queda livre, e não do início.
+      // Assim, ficar parado em 0 g (por exemplo, com a simulação pausada) não faz
+      // o impacto chegar "atrasado".
+      if (fimQuedaLivre == 0) fimQuedaLivre = agora;
+      if (agora - fimQuedaLivre > JANELA_IMPACTO_MS) {
+        Serial.printf("[queda] sem impacto em %lu s depois da queda livre: ignorado\n",
+                      JANELA_IMPACTO_MS / 1000);
+        inicioQuedaLivre = 0;
+        fimQuedaLivre = 0;
+        quedaLivreConfirmada = false;
+      }
     }
   }
 }
