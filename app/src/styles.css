@@ -641,12 +641,14 @@
   background: var(--muted);
 }
 .alert-silence {
+  background: transparent;
   color: var(--primary-foreground);
   border-color: color-mix(in oklch, var(--card) 50%, transparent);
   height: 50px;
 }
 .alert-silence:hover {
   background: color-mix(in oklch, var(--card) 12%, transparent);
+  color: var(--primary-foreground);
 }
 .notice {
   padding: 14px 18px;
