@@ -14,7 +14,7 @@ Tema Integrador de ADS IV (projeto extensionista de Inteligência Artificial e I
 | App publicado | https://tema-integrador-ads4-aviso-queda.vercel.app/ |
 | Código do app web | [`app/`](app/) (gerado no Lovable, mantido aqui) |
 | Vídeo da demonstração (13/12) | https://drive.google.com/file/d/1p_FAq4gUdHxnTd2emGZ7R129CXxIWXbe/view?usp=sharing |
-| Post no LinkedIn | _[preencher]_ |
+| Post no LinkedIn | https://lnkd.in/p/dfuTbFB2 |
 
 ## Estrutura
 
