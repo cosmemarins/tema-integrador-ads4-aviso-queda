@@ -13,6 +13,7 @@ Tema Integrador de ADS IV (projeto extensionista de Inteligência Artificial e I
 | Simulação no Wokwi | https://wokwi.com/projects/483064906577759233 |
 | App publicado | https://tema-integrador-ads4-aviso-queda.vercel.app/ |
 | Código do app web | [`app/`](app/) (gerado no Lovable, mantido aqui) |
+| Vídeo da demonstração (13/12) | https://drive.google.com/file/d/1p_FAq4gUdHxnTd2emGZ7R129CXxIWXbe/view?usp=sharing |
 | Post no LinkedIn | _[preencher]_ |
 
 ## Estrutura
