@@ -20,3 +20,5 @@ docs/termo/*.jpg
 docs/termo/*.png
 # Arquivos temporários do Word
 ~$*
+# Slides completos (com a foto da beneficiária) ficam só no PC; no git vai a versão pública
+docs/apresentacao/apresentacao-aviso-queda.pptx
