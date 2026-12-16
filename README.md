@@ -23,7 +23,7 @@ firmware/aviso-queda/       código do ESP32 (no Wokwi: sketch.ino), circuito e 
 firmware/diagnostico-supabase/  teste da conexão com o Supabase, etapa por etapa
 app/                        app web do cuidador (React + TanStack Start), publicado na Vercel
 supabase/                   tabelas, permissões, tempo real e migrações
-docs/                       entregas: visão, diário de bordo, relatório, termo, fotos, apresentação
+docs/                       entregas: relatório, fotos e apresentação
 ```
 
 Mapa das entregas da rubrica: [`docs/README.md`](docs/README.md).

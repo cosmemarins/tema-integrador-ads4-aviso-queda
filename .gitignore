@@ -12,12 +12,9 @@ build/
 .DS_Store
 Thumbs.db
 
-# Portfólio, Termo e fotos com dados pessoais da beneficiária: entregues só ao professor
+# Portfólio com dados pessoais da beneficiária: entregue só ao professor
 docs/relatorio/*.docx
 docs/relatorio/*.pdf
-docs/termo/*.pdf
-docs/termo/*.jpg
-docs/termo/*.png
 # Arquivos temporários do Word
 ~$*
 # Slides completos (com a foto da beneficiária) ficam só no PC; no git vai a versão pública
